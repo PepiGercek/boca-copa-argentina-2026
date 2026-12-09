@@ -12,7 +12,8 @@
 - Reconstruí los seis partidos del [camino al título](data/processed/copa_argentina_2026.csv) y unifiqué Copa Argentina, Sudamericana y Clausura en el [calendario](data/processed/calendario_2026.csv). Los intervalos van de inicio a inicio, con el torneo previo y el huso de cada sede.
 - Armé [827 filas de jugador y partido](data/processed/minutos_2026.csv) para 36 fichas, incluidas dos de contexto, y un [catálogo de 44 jugadores](data/processed/jugadores_2026.csv). Los ingresos confirmados sin cifra de minutos y las métricas sin verificar quedan vacíos.
 - Comparé en el [notebook](notebooks/analisis_copa_argentina.ipynb) los 32 partidos del 16/07 al 02/12 inclusive. Medí continuidad del once, minutos, descansos y rendimiento por sede. El análisis sub-21 abarca la Copa Argentina completa y suma 845 minutos, 725 bajo Arruabarrena.
-- Diseñé un [carrusel de siete láminas para LinkedIn](reports/carrusel_boca_copa_argentina_2026.pdf). Las pruebas controlan IDs, cruces con el calendario y los 11 titulares en cada ficha.
+- Estimé el triplete de Enner Valencia ante Racing. Con su conversión de Liga, la binomial da **1 de cada 91 partidos con tres remates**. [Datos de Enner](data/processed/enner_boca_2026.csv) · [Lámina](reports/carrusel_08_enner.png).
+- Diseñé un [carrusel de ocho láminas para LinkedIn](reports/carrusel_boca_copa_argentina_2026.pdf). Las pruebas controlan IDs, cruces con el calendario y los 11 titulares en cada ficha.
 
 ## Camino al título
 

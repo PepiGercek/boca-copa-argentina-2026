@@ -1,4 +1,4 @@
-"""Genera las siete láminas del carrusel como PNG."""
+"""Genera las láminas del carrusel como PNG."""
 
 from functools import lru_cache
 from pathlib import Path
@@ -65,12 +65,12 @@ class Lamina:
         self.dibujo.line((MARGEN, 1237, TAMANO[0] - MARGEN, 1237), fill=LINEA, width=2)
         self.texto(MARGEN, 1272, frase, 24, color=AZUL)
 
-    def guardar(self, archivo):
+    def guardar(self, archivo, limite_palabras=25):
         palabras = sum(
             any(letra.isalnum() for letra in palabra)
             for texto in self.textos for palabra in texto.split()
         )
-        if palabras > 25:
+        if limite_palabras is not None and palabras > limite_palabras:
             raise ValueError(f"{archivo}: {palabras} palabras")
         ruta = REPORTES / archivo
         self.imagen.save(ruta, optimize=True)
@@ -343,6 +343,58 @@ def banco(cal, fichas_finales):
     lamina.guardar("carrusel_07_banco.png")
 
 
+def enner_racing():
+    from enner import estimar
+
+    racing, modelos = estimar(RAIZ)
+    binomial = modelos["binomial"]
+    previo = modelos["poisson_goles"]
+    if binomial.uno_cada != 91 or previo.uno_cada != 3519:
+        raise ValueError("Las probabilidades difieren de las cifras aprobadas.")
+    if not previo.base.startswith("1 gol en 276 min,"):
+        raise ValueError("La muestra previa difiere del pie de la lámina.")
+
+    lamina = Lamina()
+    lamina.texto(MARGEN, 88, "1 de cada", 92, 770)
+    lamina.texto(64, 190, str(binomial.uno_cada), 238, 790, ORO)
+    lamina.texto(MARGEN, 419, "Enner ante Racing", 53, 730)
+    lamina.texto(
+        MARGEN, 482, f"{racing['goles']} goles en {racing['minutos']} minutos",
+        37, 480, AZUL,
+    )
+    lamina.texto(MARGEN, 585, f"Binomial · {racing['remates']} remates", 32, 620)
+
+    base = 1022
+    escala = 690
+    for proporcion in (0, 0.25, 0.50):
+        y = base - round(escala * proporcion)
+        lamina.dibujo.line((MARGEN, y, 1004, y), fill=LINEA, width=2)
+
+    for indice, (goles, valor) in enumerate(zip(("0", "1", "2", "3+"), binomial.probabilidades)):
+        x = 184 + indice * 237
+        alto = round(escala * valor)
+        color = ORO if goles == "3+" else AZUL
+        lamina.dibujo.rounded_rectangle(
+            (x - 77, base - alto, x + 77, base), radius=min(13, alto // 2), fill=color,
+        )
+        lamina.texto(x, 1051, goles, 36, 680, color, ancla="mt")
+        if goles == "3+":
+            etiqueta = f"{100 * valor:.1f}%".replace(".", ",")
+            lamina.texto(x, base - alto - 53, etiqueta, 34, 760, ORO, ancla="mt")
+
+    lamina.texto(TAMANO[0] // 2, 1110, "Goles", 26, 500, AZUL, ancla="mt")
+    lamina.dibujo.line((MARGEN, 1208, 1004, 1208), fill=LINEA, width=2)
+    lamina.texto(
+        MARGEN, 1237, "Con su ritmo de gol previo daba 1 en 3.519,",
+        28, 500, AZUL, ancho=928,
+    )
+    lamina.texto(
+        MARGEN, 1274, "pero con apenas 1 gol en 276' la base es muy chica.",
+        28, 500, AZUL, ancho=928,
+    )
+    lamina.guardar("carrusel_08_enner.png", limite_palabras=None)
+
+
 def main():
     cal, mins, perfiles, _ = cargar(RAIZ)
     _, ids, _, fichas_finales = comparar_finales(cal, mins)
@@ -351,6 +403,7 @@ def main():
     portada([apellido(nombres[jugador_id]) for jugador_id in ids])
     evolucion(periodo, mins, ids)
     heatmap(reparto(periodo, mins), ids)
+    enner_racing()
     juveniles(cal, mins, perfiles)
     calendario(periodo)
     conversion(periodo)

@@ -98,3 +98,17 @@ La ventana común cubre del 16 de julio al 2 de diciembre de 2026 inclusive.
 ## Goles del banco en la final
 
 Alan Velasco y Adam Bareiro entraron a los 67′. Velasco hizo el 2–0 a los 81′ y asistió a Bareiro en el 3–0 a los 90+4′. [Crónica oficial](https://apppwa.copaargentina.org/es/pwa/news/12012_Boca-campeon-de-la-Copa-Argentina-despues-de-cinco-anos) · [Eventos en Sofascore](https://www.sofascore.com/football/match/club-atletico-platense-boca-juniors/cobsMLo).
+
+<!-- enner-boca-2026:inicio -->
+## Enner Valencia en Boca, 2026
+
+El CSV abarca las 21 apariciones oficiales con Boca al 9/12/2026. Conserva la fecha local del calendario, excluye los partidos como suplente sin ingreso y excluye los goles en tandas. FotMob registra 458 minutos de Liga, 97 de Copa Argentina y 172 de Sudamericana. [Perfil de FotMob](https://www.fotmob.com/es/players/195927/enner-valencia) · [Copa Argentina](https://www.fotmob.com/en-GB/leagues/9305/stats/season/1000000384/players/mins_played/copa-argentina) · [Sudamericana](https://www.fotmob.com/cs/leagues/299/stats/season/1000000460/players/mins_played/copa-sudamericana).
+
+Racing en Copa Argentina, 27/09. Valencia ingresó a los 56′ y Sofascore computa 34 minutos reglamentarios, tres goles y tres remates. [Crónica y estadísticas](https://www.sofascore.com/news/enner-valencia-hits-34-minute-hat-trick-as-boca-beat-racing).
+
+El CSV apunta a la fuente de cada métrica individual. Se cotejó la fecha antes de usar las fichas de FotMob, dado que un enlace entre dos equipos puede abrir otro cruce. El xG se resume por proveedor y el xG por 90 usa los minutos de esas mismas filas.
+
+- Remates con cobertura en 2/21 apariciones. Faltantes — 2026-08-18 Deportivo Recoleta, 2026-08-23 Racing Club, 2026-08-28 Lanús, 2026-09-02 Vélez Sarsfield, 2026-09-05 Gimnasia y Esgrima de Mendoza, 2026-09-08 São Paulo, 2026-09-11 Central Córdoba de Santiago del Estero, 2026-09-15 São Paulo, 2026-10-02 Unión de Santa Fe, 2026-10-09 Instituto, 2026-10-16 Talleres de Córdoba, 2026-10-20 Vasco da Gama, 2026-10-25 Independiente, 2026-11-01 River Plate, 2026-11-07 Defensa y Justicia, 2026-11-14 Banfield, 2026-11-21 Atlético Mineiro, 2026-11-29 Gimnasia y Esgrima La Plata, 2026-12-06 Rosario Central.
+- xG con cobertura en 1/21 apariciones. Faltantes — 2026-08-18 Deportivo Recoleta, 2026-08-23 Racing Club, 2026-08-28 Lanús, 2026-09-02 Vélez Sarsfield, 2026-09-05 Gimnasia y Esgrima de Mendoza, 2026-09-08 São Paulo, 2026-09-11 Central Córdoba de Santiago del Estero, 2026-09-15 São Paulo, 2026-09-27 Racing Club, 2026-10-02 Unión de Santa Fe, 2026-10-09 Instituto, 2026-10-16 Talleres de Córdoba, 2026-10-20 Vasco da Gama, 2026-10-25 Independiente, 2026-11-01 River Plate, 2026-11-07 Defensa y Justicia, 2026-11-14 Banfield, 2026-11-21 Atlético Mineiro, 2026-11-29 Gimnasia y Esgrima La Plata, 2026-12-06 Rosario Central.
+- Resumen de Liga publicado por FotMob, por separado — 12 partidos, 458 minutos, 4 goles, 18 remates y 3,80 xG. Es un agregado del torneo, sin imputación a filas individuales. [Perfil y mapa de tiros](https://www.fotmob.com/es/players/195927/enner-valencia) · [Remates de Liga](https://www.fotmob.com/en-GB/leagues/112/stats/season/1000000477-Clausura/players/total_scoring_att/team/10077/boca-juniors).
+<!-- enner-boca-2026:fin -->

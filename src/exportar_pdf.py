@@ -1,4 +1,4 @@
-"""Exporta las siete láminas en su orden de lectura y verifica el PDF."""
+"""Exporta las láminas en su orden de lectura y verifica el PDF."""
 
 import argparse
 from pathlib import Path
@@ -18,6 +18,7 @@ LAMINAS = (
     "carrusel_01_portada.png",
     "carrusel_02_evolucion.png",
     "carrusel_03_heatmap.png",
+    "carrusel_08_enner.png",
     "carrusel_04_juveniles.png",
     "carrusel_05_calendario.png",
     "carrusel_06_conversion.png",
@@ -29,7 +30,7 @@ SALIDA = REPORTES / "carrusel_boca_copa_argentina_2026.pdf"
 def escribir_pdf(destino):
     pdf = Canvas(str(destino), pagesize=TAMANO_PAGINA, pageCompression=1)
     pdf.setTitle("Boca campeón de la Copa Argentina 2026")
-    pdf.setSubject("Reparto de minutos y el once repetido en las dos finales")
+    pdf.setSubject("Reparto de minutos, el once de las finales y el triplete de Enner Valencia")
     for nombre in LAMINAS:
         with Image.open(REPORTES / nombre) as png:
             if png.size != TAMANO_PNG or png.mode != "RGB":
@@ -91,8 +92,8 @@ def main():
             renderizar_revision(borrador, opciones.revision)
         borrador.replace(SALIDA)
 
-    print(f"PDF verificado: {SALIDA.relative_to(RAIZ)} | 7 paginas | 4:5")
-    print("Las 7 paginas coinciden pixel a pixel con los PNG de origen.")
+    print(f"PDF verificado: {SALIDA.relative_to(RAIZ)} | {len(LAMINAS)} paginas | 4:5")
+    print(f"Las {len(LAMINAS)} paginas coinciden pixel a pixel con los PNG de origen.")
     if opciones.revision:
         print(f"Revision renderizada: {opciones.revision}")
 
