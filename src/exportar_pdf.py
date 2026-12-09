@@ -23,8 +23,10 @@ LAMINAS = (
     "carrusel_05_calendario.png",
     "carrusel_06_conversion.png",
     "carrusel_07_banco.png",
+    "carrusel_09_repo.png",
 )
 SALIDA = REPORTES / "carrusel_boca_copa_argentina_2026.pdf"
+URL_REPO = "https://github.com/PepiGercek/boca-copa-argentina-2026"
 
 
 def escribir_pdf(destino):
@@ -36,6 +38,8 @@ def escribir_pdf(destino):
             if png.size != TAMANO_PNG or png.mode != "RGB":
                 raise ValueError(f"Tamaño o modo inesperado en {nombre}")
             pdf.drawImage(ImageReader(png), 0, 0, *TAMANO_PAGINA)
+        if nombre == LAMINAS[-1]:
+            pdf.linkURL(URL_REPO, (36, 315, 504, 415), relative=0, thickness=0)
         pdf.showPage()
     pdf.save()
 
@@ -57,10 +61,20 @@ def verificar_pdf(ruta):
                 if incrustada.size != fuente.size or incrustada.tobytes() != fuente.tobytes():
                     raise ValueError(f"El PDF no conserva la imagen de {nombre}")
 
+        enlaces = [referencia.get_object() for referencia in paginas[-1].get("/Annots", [])]
+        destinos = [
+            enlace.get("/A", {}).get("/URI") for enlace in enlaces
+            if enlace.get("/Subtype") == "/Link"
+        ]
+        if destinos != [URL_REPO]:
+            raise ValueError("El enlace de la última página no apunta al repo.")
+
 
 def renderizar_revision(ruta, destino):
     ancho, alto = 270, 338
-    mosaico = Image.new("RGB", (4 * ancho, 2 * alto), "#0e1726")
+    columnas = 3
+    filas = (len(LAMINAS) + columnas - 1) // columnas
+    mosaico = Image.new("RGB", (columnas * ancho, filas * alto), "#0e1726")
     with PdfDocument(ruta) as documento:
         for numero in range(len(documento)):
             pagina = documento[numero]
@@ -71,7 +85,7 @@ def renderizar_revision(ruta, destino):
                     if imagen.size != TAMANO_PNG:
                         raise ValueError(f"Tamaño de render incorrecto en la página {numero + 1}")
                     miniatura = imagen.resize((ancho, alto), Image.Resampling.LANCZOS)
-                    mosaico.paste(miniatura, (numero % 4 * ancho, numero // 4 * alto))
+                    mosaico.paste(miniatura, (numero % columnas * ancho, numero // columnas * alto))
                 finally:
                     mapa.close()
             finally:
@@ -94,6 +108,7 @@ def main():
 
     print(f"PDF verificado: {SALIDA.relative_to(RAIZ)} | {len(LAMINAS)} paginas | 4:5")
     print(f"Las {len(LAMINAS)} paginas coinciden pixel a pixel con los PNG de origen.")
+    print(f"Enlace verificado en la ultima pagina: {URL_REPO}")
     if opciones.revision:
         print(f"Revision renderizada: {opciones.revision}")
 

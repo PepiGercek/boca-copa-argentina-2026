@@ -97,7 +97,7 @@ La ventana común cubre del 16 de julio al 2 de diciembre de 2026 inclusive.
 
 ## Goles del banco en la final
 
-Alan Velasco y Adam Bareiro entraron a los 67′. Velasco hizo el 2–0 a los 81′ y asistió a Bareiro en el 3–0 a los 90+4′. [Crónica oficial](https://apppwa.copaargentina.org/es/pwa/news/12012_Boca-campeon-de-la-Copa-Argentina-despues-de-cinco-anos) · [Eventos en Sofascore](https://www.sofascore.com/football/match/club-atletico-platense-boca-juniors/cobsMLo).
+Alan Velasco y Adam Bareiro entraron a los 67′. Velasco hizo el 2–0 a los 80′ y asistió a Bareiro en el 3–0 a los 90+4′. [Crónica oficial](https://apppwa.copaargentina.org/es/pwa/news/12012_Boca-campeon-de-la-Copa-Argentina-despues-de-cinco-anos) · [Eventos en Sofascore](https://www.sofascore.com/football/match/club-atletico-platense-boca-juniors/cobsMLo). El minuto 80′ sigue la ficha oficial de Copa Argentina. Sofascore registra 81′. [Ficha oficial](https://www.copaargentina.org/es/partido/3716_Boca-vs-Platense.html).
 
 <!-- enner-boca-2026:inicio -->
 ## Enner Valencia en Boca, 2026

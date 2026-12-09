@@ -97,7 +97,7 @@ def portada(once):
     ):
         lamina.texto(centro, y, frase, 111, 780, color, ancla="mt", ancho=928)
 
-    lamina.texto(centro, 548, f"{len(once)}/11", 39, 740, ORO, ancla="mt")
+    lamina.texto(centro, 548, "Titulares en las dos finales", 37, 690, ORO, ancla="mt")
     for indice, fila in enumerate(FORMACION_PORTADA):
         lamina.texto(
             centro, 650 + indice * 114, " · ".join(fila), 55, 620,
@@ -105,7 +105,7 @@ def portada(once):
         )
 
     lamina.pie("Sudamericana · Copa Argentina 2026")
-    lamina.guardar("carrusel_01_portada.png")
+    lamina.guardar("carrusel_01_portada.png", limite_palabras=None)
 
 
 def color_minutos(valor):
@@ -153,9 +153,23 @@ def evolucion(periodo, mins, ids):
         fecha = serie.loc[serie["partido_id"].eq(pid), "fecha"].iloc[0]
         lamina.texto(x, y - 48, fecha.strftime("%d/%m"), 24, 600, BLANCO, ancla="mt")
 
+    gim_x, gim_y = puntos["cl-2026-f08"]
+    cc_x, cc_y = puntos["cl-2026-f09"]
+    for x, y in ((gim_x, gim_y), (cc_x, cc_y)):
+        lamina.dibujo.ellipse((x - 10, y - 10, x + 10, y + 10), outline=ORO, width=2)
+    guia = abajo - 20
+    lamina.dibujo.line(
+        [(gim_x, gim_y + 12), (gim_x, guia), (cc_x, guia), (cc_x, cc_y + 12)],
+        fill=AZUL, width=2,
+    )
+    lamina.dibujo.line([(cc_x, guia), (520, guia), (520, 919), (535, 919)], fill=AZUL, width=2)
+    lamina.texto(548, 864, "Rotación alrededor de São Paulo", 26, 680, AZUL, ancho=456)
+    lamina.texto(548, 903, "Gimnasia (5/9) · antes de la ida", 25, 500, BLANCO, ancho=456)
+    lamina.texto(548, 941, "Central Córdoba (11/9) · entre cruces", 25, 500, BLANCO, ancho=456)
+
     lamina.texto(izquierda, 1050, debut["fecha"].strftime("%d/%m"), 24, 540, AZUL, ancla="mt")
     lamina.pie("Titulares del once de las finales")
-    lamina.guardar("carrusel_02_evolucion.png")
+    lamina.guardar("carrusel_02_evolucion.png", limite_palabras=None)
 
 
 def heatmap(uso, ids):
@@ -281,7 +295,7 @@ def calendario(periodo):
     lamina.guardar("carrusel_05_calendario.png")
 
 
-def conversion(periodo):
+def conversion(periodo, copa):
     con_remates = periodo.loc[periodo["remates_boca"].notna()]
     grupos = rendimiento(con_remates, "condicion_real").set_index("condicion_real")
     mayor = grupos["conversion_pct"].max()
@@ -291,6 +305,7 @@ def conversion(periodo):
     lamina = Lamina()
     lamina.texto(MARGEN, 103, "La mayor conversión", 79, 770, ancho=928)
     lamina.texto(MARGEN, 208, "fue en cancha neutral", 79, 770, ORO, ancho=928)
+    lamina.texto(1004, 355, "Goles/remates", 25, 550, AZUL, ancla="rt")
     for indice, sede in enumerate(("Neutral", "Local", "Visitante")):
         fila = grupos.loc[sede]
         y = 411 + indice * 221
@@ -306,8 +321,14 @@ def conversion(periodo):
         )
         lamina.texto(1004, y + 92, texto_pct, 47, 750, color, ancla="rm")
         print(f"{sede} | {razon} goles/remates | {n} partidos | {texto_pct}")
-    lamina.pie("Goles/remates")
-    lamina.guardar("carrusel_06_conversion.png")
+    vallas = copa["gc"].eq("0").sum()
+    rivales_con_gol = copa.loc[copa["gc"].ne("0"), "rival"].tolist()
+    if rivales_con_gol != ["Racing Club"] or copa["gc"].eq("").any():
+        raise ValueError("Revisar el dato de las vallas invictas de Copa Argentina.")
+    lamina.texto(MARGEN, 1072, "En la Copa, solo Racing le hizo goles:", 30, 620)
+    lamina.texto(MARGEN, 1117, f"{vallas} vallas invictas en {len(copa)} partidos", 30, 520, AZUL)
+    lamina.pie("16/7–2/12 · incluye las dos finales")
+    lamina.guardar("carrusel_06_conversion.png", limite_palabras=None)
 
 
 def banco(cal, fichas_finales):
@@ -328,7 +349,7 @@ def banco(cal, fichas_finales):
     lamina.dibujo.line((118, 442, 118, 967), fill=LINEA, width=3)
     for y, momento, texto, marcador in (
         (441, "67′", "Entraron Velasco y Bareiro", ""),
-        (673, "81′", "Velasco", "2–0"),
+        (673, "80′", "Velasco", "2–0"),
         (927, "90+4′", "Bareiro", "3–0"),
     ):
         color = ORO if marcador else AZUL
@@ -344,7 +365,7 @@ def banco(cal, fichas_finales):
 
 
 def enner_racing():
-    from enner import estimar
+    from enner import GOLES_LIGA, REMATES_LIGA, estimar
 
     racing, modelos = estimar(RAIZ)
     binomial = modelos["binomial"]
@@ -363,6 +384,11 @@ def enner_racing():
         37, 480, AZUL,
     )
     lamina.texto(MARGEN, 585, f"Binomial · {racing['remates']} remates", 32, 620)
+    tasa = 100 * GOLES_LIGA / REMATES_LIGA
+    lamina.texto(
+        MARGEN, 632, f"si cada remate valía su conversión en Liga ({GOLES_LIGA}/{REMATES_LIGA} = {tasa:.0f} %)",
+        27, 480, AZUL, ancho=928,
+    )
 
     base = 1022
     escala = 690
@@ -370,17 +396,19 @@ def enner_racing():
         y = base - round(escala * proporcion)
         lamina.dibujo.line((MARGEN, y, 1004, y), fill=LINEA, width=2)
 
-    for indice, (goles, valor) in enumerate(zip(("0", "1", "2", "3+"), binomial.probabilidades)):
+    for indice, (goles, valor) in enumerate(zip(("0", "1", "2", "3"), binomial.probabilidades)):
         x = 184 + indice * 237
         alto = round(escala * valor)
-        color = ORO if goles == "3+" else AZUL
+        color = ORO if goles == "3" else AZUL
         lamina.dibujo.rounded_rectangle(
             (x - 77, base - alto, x + 77, base), radius=min(13, alto // 2), fill=color,
         )
         lamina.texto(x, 1051, goles, 36, 680, color, ancla="mt")
-        if goles == "3+":
-            etiqueta = f"{100 * valor:.1f}%".replace(".", ",")
+        etiqueta = f"{100 * valor:.1f}%".replace(".", ",")
+        if goles == "3":
             lamina.texto(x, base - alto - 53, etiqueta, 34, 760, ORO, ancla="mt")
+        else:
+            lamina.texto(x, base - alto + 16, etiqueta, 33, 760, FONDO, ancla="mt")
 
     lamina.texto(TAMANO[0] // 2, 1110, "Goles", 26, 500, AZUL, ancla="mt")
     lamina.dibujo.line((MARGEN, 1208, 1004, 1208), fill=LINEA, width=2)
@@ -395,8 +423,19 @@ def enner_racing():
     lamina.guardar("carrusel_08_enner.png", limite_palabras=None)
 
 
+def cierre_repo():
+    lamina = Lamina()
+    lamina.texto(MARGEN, 104, "El análisis", 96, 780)
+    lamina.texto(MARGEN, 221, "completo", 96, 780, ORO)
+    lamina.texto(MARGEN, 552, "github.com/PepiGercek/", 43, 540, AZUL, ancho=928)
+    lamina.texto(MARGEN, 634, "boca-copa-argentina-2026", 68, 770, ancho=928)
+    lamina.dibujo.rounded_rectangle((76, 759, 373, 783), radius=12, fill=ORO)
+    lamina.pie("Datos · Notebook · Fuentes")
+    lamina.guardar("carrusel_09_repo.png")
+
+
 def main():
-    cal, mins, perfiles, _ = cargar(RAIZ)
+    cal, mins, perfiles, copa = cargar(RAIZ)
     _, ids, _, fichas_finales = comparar_finales(cal, mins)
     nombres = mins.set_index("jugador_id")["jugador"].to_dict()
     periodo = ventana_comun(cal)
@@ -406,8 +445,9 @@ def main():
     enner_racing()
     juveniles(cal, mins, perfiles)
     calendario(periodo)
-    conversion(periodo)
+    conversion(periodo, copa)
     banco(cal, fichas_finales)
+    cierre_repo()
 
 
 if __name__ == "__main__":
