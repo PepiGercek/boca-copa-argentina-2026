@@ -22,8 +22,8 @@ Gimnasia y Esgrima de Chivilcoy disputó el Federal A. Los otros cinco rivales d
 ## Cobertura pendiente
 
 - El marcador, los goleadores cuando hubo goles, el DT, la sede y el inicio programado tienen cobertura de 6 de 6 partidos de Copa Argentina.
-- FotMob aporta remates y posesión de Boca en 3 de 6 partidos. Faltan esas métricas ante Gimnasia de Chivilcoy, Sarmiento y Vélez.
-- Los xG de los seis partidos quedan vacíos porque todavía falta verificarlos. Para comparar xG se usará un único proveedor por análisis.
+- Hay remates y posesión en 6 de 6 partidos de Copa Argentina.
+- Hay xG de OrcaScore en 3 de 6 partidos. Falta verificar el xG ante Gimnasia y Esgrima de Chivilcoy, Sarmiento de Junín y Platense.
 - Los campos de tanda quedan vacíos en partidos resueltos en juego. Un equipo con cero goles tiene el campo de goleadores vacío.
 
 ## Calendario común
@@ -36,7 +36,7 @@ El calendario registra 34 partidos de las tres competencias y dos antecedentes c
 - Boca ejerció la localía en el Ducó ante Estudiantes, Vélez y Recoleta. La final de la Sudamericana y los seis partidos de Copa Argentina se clasifican como neutrales. [ESPN](https://www.espn.com.ve/futbol/partido?juegoId=401841460) · [Resumen oficial ante Vélez](https://www.youtube.com/watch?v=qdGJZwLTkWU) · [Ficha de CONMEBOL ante Recoleta](https://gol.conmebol.com/sudamericana/es/fixture/view/1563)
 - Para la Sudamericana, las fichas de CONMEBOL sustentan los marcadores y la reseña de la campaña coteja los goleadores de los cruces. Los resúmenes de ESPN también cubren la vuelta ante Vasco y la final. [Campaña de CONMEBOL](https://gol.conmebol.com/sudamericana/es/news/boca-juniors-en-la-conmebol-sudamericana-2026-resultados-plantel-y-calendario) · [ESPN ante Vasco](https://www.youtube.com/watch?v=EaTv1fsfWsg) · [ESPN de la final](https://www.youtube.com/watch?v=1azwV9RZ0gs)
 - Para el Clausura se registran los enlaces a los centros de partido de AFA. Algunos centros requieren JavaScript y sus eventos quedan pendientes de cotejo oficial individual. El calendario se cotejó con las agendas de LPF, la campaña de Historia de Boca y las fichas o resúmenes enlazados donde hubo acceso. Una celda vacía en `fuente_espn` indica cotejo individual pendiente. [Fixture LPF](https://www.ligaprofesional.ar/torneo-clausura-mercado-libre-2026/) · [Campaña de Historia de Boca](https://historiadeboca.com.ar/torneo-clausura-2026/2026/1031.html)
-- Cobertura de esta versión entre los 34 partidos de las tres competencias. Hay remates y posesión en 22 y xG en 16. Los xG verificados del calendario provienen de FotMob. El CSV de referencia de la Sudamericana registra OrcaScore. Las celdas vacías corresponden a métricas pendientes de verificación. [Cobertura de xG de FotMob en el Clausura](https://www.fotmob.com/en-GB/leagues/112/stats/season/1000000477-Clausura/teams/expected_goals_team/team/10077/boca-juniors)
+- Cobertura de esta versión entre los 34 partidos de las tres competencias. Hay remates y posesión en 34 y xG en 30 (27 de OrcaScore y 3 de FotMob). En la ventana común hay remates y posesión en 32 de 32 partidos y xG en 29, con 27 fichas de OrcaScore. Las comparaciones de xG entre sedes y competencias usan OrcaScore. Las celdas vacías corresponden a métricas pendientes de verificación. [Cobertura de xG de FotMob en el Clausura](https://www.fotmob.com/en-GB/leagues/112/stats/season/1000000477-Clausura/teams/expected_goals_team/team/10077/boca-juniors)
 
 ## Minutos y formaciones de las finales
 
